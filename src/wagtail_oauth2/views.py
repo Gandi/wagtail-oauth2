@@ -96,7 +96,7 @@ class Oauth2LoginView(LoginView):
         return resp
 
     def check_state(self, request):
-        """Verify that the OAuth2.0 state in the cookie match callback query."""
+        """Verify that the OAuth2.0 state in the cookie matches the callback query."""
         state = request.GET.get("state")
         if not state:
             raise StateError("Missing OAuth2 state")
@@ -106,10 +106,10 @@ class Oauth2LoginView(LoginView):
         return request.COOKIES[cookie_name]
 
     def start_oauth2_dance(self, request, state):
-        """Create the http query that redirect to the OAuth2.0"""
+        """Create the http query that redirects to the OAuth2.0 server"""
         log.info("Redirect to the oauth2 authorization server")
         host = request.get_host()
-        # XXX request.scheme does not works properly, maybe a config issue
+        # XXX request.scheme does not work properly, maybe a config issue
         scheme = (
             "http"
             if any(
@@ -142,7 +142,7 @@ class Oauth2LoginView(LoginView):
         return redirect(redirect_uri)
 
     def render_error(self, error, error_description):
-        """Render the template to diplay error to the user."""
+        """Render the template to display the error to the user."""
         return self.render_to_response(
             {
                 "error": error,
@@ -186,7 +186,7 @@ class Oauth2LogoutView(LogoutView):
         else:
             resp = super().dispatch(request, *args, **kwargs)
 
-        # XXX sthis code code has been copy from Wagtail.
+        # XXX this code has been copied from Wagtail.
 
         # By default, logging out will generate a fresh sessionid cookie. We want to use the
         # absence of sessionid as an indication that front-end pages are being viewed by a

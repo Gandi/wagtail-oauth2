@@ -53,7 +53,7 @@ class Token:
 
     @classmethod
     def get_authenticated_url(cls, login_url, state):
-        "Get the authorization url with its parameter."
+        "Get the authorization url with its parameters."
         data = {
             "client_id": get_setting("CLIENT_ID"),
             "redirect_uri": login_url,
@@ -64,7 +64,7 @@ class Token:
 
     @classmethod
     def by_refresh_token(cls, refresh_token):
-        "Retrieve Tokens from a refresh tokend."
+        "Retrieve Tokens from a refresh token."
         try:
             token_url = get_setting("TOKEN_URL")
             log.info(f"Refreshing token on {token_url}/token")
